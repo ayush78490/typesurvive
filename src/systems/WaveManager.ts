@@ -101,7 +101,13 @@ export class WaveManager {
 
     // Ramp: linearly interpolate from base to max over RAMP_FRACTION of wave duration.
     const ramp    = Math.min(1, waveProgress / SPEED_CONFIG.RAMP_FRACTION);
-    return base + (max - base) * ramp;
+    let speed     = base + (max - base) * ramp;
+
+    if (this.isMobile) {
+      speed *= SPEED_CONFIG.MOBILE_MULTIPLIER;
+    }
+
+    return speed;
   }
 
   /** Seconds remaining in the current wave (0 during transition). */
@@ -142,6 +148,10 @@ export class WaveManager {
   }
 
   // ── Private helpers ────────────────────────────────────────────────
+
+  private get isMobile(): boolean {
+    return this.canvasWidth < 768;
+  }
 
   private startNextWave(): void {
     this.currentWave++;
@@ -185,13 +195,13 @@ export class WaveManager {
     );
   }
 
-  /** Pick a random point just outside one of the four canvas edges. */
+  /** Pick a random point just outside one of the four canvas edges (or only top for mobile). */
   private randomEdgePosition(): Vector2D {
     const pad = ENEMY_CONFIG.SPAWN_PADDING;
     const w   = this.canvasWidth;
     const h   = this.canvasHeight;
 
-    const edge = Math.floor(Math.random() * 4);
+    const edge = this.isMobile ? 0 : Math.floor(Math.random() * 4);
     switch (edge) {
       case 0: // Top edge
         return new Vector2D(Math.random() * (w + pad * 2) - pad, -pad);

@@ -81,7 +81,8 @@ export class UIRenderer {
     );
 
     // Large "WAVE N" title.
-    ctx.font      = 'bold 52px Orbitron, monospace';
+    const titleSize = width < 768 ? 36 : 52;
+    ctx.font      = `bold ${titleSize}px Orbitron, monospace`;
     ctx.fillStyle = COLORS.WAVE_COLOR;
     ctx.shadowColor = COLORS.WAVE_COLOR;
     ctx.shadowBlur  = 35;
@@ -112,7 +113,8 @@ export class UIRenderer {
     ctx.fillRect(0, 0, width, height);
 
     // "GAME OVER" title.
-    ctx.font      = 'bold 72px Orbitron, monospace';
+    const titleSize = width < 768 ? 42 : 72;
+    ctx.font      = `bold ${titleSize}px Orbitron, monospace`;
     ctx.fillStyle = '#ff3333';
     ctx.textAlign = 'center';
     ctx.shadowColor = '#ff2222';
@@ -120,7 +122,7 @@ export class UIRenderer {
     ctx.fillText('GAME OVER', cx, cy - 170);
 
     // Stats card.
-    const cardW = 420;
+    const cardW = Math.min(420, width - 40);
     const cardH = 220;
     const cardX = cx - cardW / 2;
     const cardY = cy - 120;
@@ -430,7 +432,8 @@ export class UIRenderer {
     // ── Title ─────────────────────────────────────────────────────────
     const titlePulse = Math.sin(time * 1.4) * 0.15 + 0.85; // 0.7–1.0
     ctx.globalAlpha  = titlePulse;
-    ctx.font         = 'bold 72px Orbitron, monospace';
+    const titleSize  = width < 768 ? 42 : 72;
+    ctx.font         = `bold ${titleSize}px Orbitron, monospace`;
     ctx.textAlign    = 'center';
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle    = COLORS.WAVE_COLOR;

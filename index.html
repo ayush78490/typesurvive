@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>TypeSurvive — Typing Survival Game</title>
   <meta name="description" content="A fast-paced infinite typing survival game. Destroy pixel enemies by typing their words before they reach you!" />
   <link rel="icon" type="image/png" href="/favicon.png" />
@@ -45,7 +45,8 @@
       position: absolute;
       /* left/top set dynamically by Game.ts to canvas center */
       transform: translate(-50%, -50%);
-      width: 320px;
+      width: 90%;
+      max-width: 320px;
       padding: 14px 22px;
       background: rgba(2, 5, 25, 0.88);
       border: 2px solid #00f5ff;

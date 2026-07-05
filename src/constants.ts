@@ -37,6 +37,9 @@ export const SPEED_CONFIG = {
    * Per spec: 60% of wave time is the ramp, after that speed holds at max.
    */
   RAMP_FRACTION: 0.60,
+
+  /** Multiplier applied to all speeds if playing on mobile (width < 768px). */
+  MOBILE_MULTIPLIER: 0.60,
 } as const;
 
 // ── Enemy / Collision ────────────────────────────────────────────────────────
